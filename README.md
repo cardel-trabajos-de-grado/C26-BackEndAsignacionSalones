@@ -8,13 +8,13 @@ Servidor que recibe la programación académica y la disponibilidad de los docen
 | Autor | Jhojan Alexander Velasquez Erazo |
 | Director | Carlos Andrés Delgado Saavedra |
 | Universidad y programa | Universidad del Valle, sede Tuluá. Ingeniería de Sistemas |
-| Año | 2021 |
+| Año | 2022 |
 | Repositorios del trabajo | [C26-Asignacion-de-Salones](https://github.com/cardel-trabajos-de-grado/C26-Asignacion-de-Salones) (primeros modelos e interfaz web), [C26-BackEndAsignacionSalones](https://github.com/cardel-trabajos-de-grado/C26-BackEndAsignacionSalones) (servidor y modelos posteriores) |
 | Repositorio original | [JAlexanderVelasquez/BackEndAsignacionSalones](https://github.com/JAlexanderVelasquez/BackEndAsignacionSalones) |
 
 ## De qué trata
 
-El trabajo automatiza la asignación de horarios y salones de la sede Tuluá con programación por restricciones. Este repositorio ejecuta la versión más desarrollada de los modelos, de octubre de 2021. Los primeros modelos y la interfaz web están en el otro repositorio.
+El trabajo automatiza la asignación de horarios y salones de la sede Tuluá con programación por restricciones. El problema se dividió en dos modelos para mejorar el desempeño y facilitar las pruebas. Este repositorio ejecuta la versión más desarrollada de los modelos, de octubre de 2021. Los primeros modelos y la interfaz web están en el otro repositorio.
 
 ## Cómo funciona
 
@@ -66,8 +66,15 @@ Los pasos salen del código y no se volvieron a probar.
 3. Configurar en la función `enviarEmail` la cuenta de Gmail que envía los resultados.
 4. Ejecutar `python app.py` desde la raíz, porque los modelos y los datos se leen de la carpeta actual.
 
+## Resultados
+
+El documento del trabajo (sección 6.1.2) compara tres versiones del modelo de salones con tres solucionadores, en un caso de 20 salones, 64 horas semanales y 50 asignaturas. Gecode pasó de 1800 segundos sin hallar solución en dos de las versiones. Chuffed y COIN-BC resolvieron las tres en menos de 600. Chuffed tuvo el mejor tiempo, pero dio resultados erróneos con entradas mayores. Por eso el autor escogió COIN-BC, el solucionador que llama `app.py`, con la versión `SalonesCount`.
+
+La encuesta de uso está en el README de [Asignacion-de-Salones](https://github.com/cardel-trabajos-de-grado/C26-Asignacion-de-Salones).
+
 ## Limitaciones
 
+- El cálculo exige un equipo con más recursos que la máquina de AWS usada en el trabajo, de un núcleo y 1 GB de memoria, según el documento.
 - Todas las peticiones escriben los mismos archivos de trabajo, por lo que dos cálculos simultáneos se mezclarían.
 - Cambiar los salones exige editar `app.py`.
 - El código no revisa si MiniZinc encontró solución antes de leer su salida.
