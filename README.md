@@ -11,6 +11,7 @@ Servidor que recibe la programación académica y la disponibilidad de los docen
 | Año | 2022 |
 | Repositorios del trabajo | [C26-Asignacion-de-Salones](https://github.com/cardel-trabajos-de-grado/C26-Asignacion-de-Salones) (primeros modelos e interfaz web), [C26-BackEndAsignacionSalones](https://github.com/cardel-trabajos-de-grado/C26-BackEndAsignacionSalones) (servidor y modelos posteriores) |
 | Repositorio original | [JAlexanderVelasquez/BackEndAsignacionSalones](https://github.com/JAlexanderVelasquez/BackEndAsignacionSalones) |
+| Versión en línea | https://cardel-trabajos-de-grado.github.io/C26-salones-web/ |
 
 ## De qué trata
 
